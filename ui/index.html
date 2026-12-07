@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hivelaunch</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span id="logo-bee"></span><span class="d">Hive<em>launch</em></span></div>
+  <div class="pills" id="pills"></div>
+  <span class="ver mono" id="ver"></span>
+</header>
+
+<main class="grid">
+  <section class="card" id="guard-card" aria-labelledby="h-guard">
+    <div class="num-row"><span class="step d">01</span><h2 class="d" id="h-guard">Много<em>оконность</em></h2></div>
+    <p class="sec" id="guard-text">Проверяю…</p>
+    <ul class="names mono" id="guard-names"></ul>
+    <button class="btn sm" id="guard-retry" hidden>Повторить</button>
+  </section>
+
+  <section class="card span-rows" aria-labelledby="h-acc">
+    <div class="num-row"><span class="step d">02</span><h2 class="d" id="h-acc">Ак<em>каунты</em></h2>
+      <button class="btn primary sm push" id="add-btn">+ Добавить cookie</button></div>
+    <div class="acc-tools">
+      <label class="check"><input type="checkbox" id="select-all"> Выбрать все свободные</label>
+      <span class="muted" id="acc-count"></span>
+    </div>
+    <ul class="accounts" id="accounts"></ul>
+    <div class="empty" id="acc-empty" hidden>
+      <span id="empty-bee"></span>
+      <p><b>Пока ни одного аккаунта.</b><br>Добавьте два своих аккаунта, чтобы проверить запуск.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-launch">
+    <div class="num-row"><span class="step d">03</span><h2 class="d" id="h-launch">За<em>пуск</em></h2></div>
+    <div class="field">
+      <label for="target">Place ID или ссылка (игра, приватный сервер, share, профиль друга)</label>
+      <input class="input" id="target" autocomplete="off" spellcheck="false" placeholder="920587237 или https://www.roblox.com/games/…">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="job">Job ID сервера (необязательно)</label>
+        <input class="input mono" id="job" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-…">
+      </div>
+      <div class="field">
+        <label for="delay">Задержка, с</label>
+        <input class="input" id="delay" type="number" min="0" max="120" value="8">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="launch-btn" disabled>Запустить</button>
+      <button class="btn ghost" id="cancel-btn" hidden>Отменить очередь</button>
+    </div>
+    <ol class="queue" id="queue" aria-live="polite"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-inst">
+    <div class="num-row"><span class="step d">04</span><h2 class="d" id="h-inst">Экзем<em>пляры</em></h2><span class="num push" id="inst-count">0</span></div>
+    <table class="inst">
+      <thead><tr><th>Аккаунт</th><th class="r">PID</th><th class="r">Аптайм</th><th></th></tr></thead>
+      <tbody id="instances"></tbody>
+    </table>
+    <p class="muted small" id="inst-empty">Клиенты, запущенные из Hivelaunch, появятся здесь с PID.</p>
+  </section>
+
+  <section class="card wide" aria-labelledby="h-log">
+    <div class="num-row"><span class="step d">05</span><h2 class="d" id="h-log">Жур<em>нал</em></h2>
+      <div class="push actions">
+        <button class="btn sm" id="log-copy">Скопировать для отчёта</button>
+        <button class="btn sm ghost" id="log-dir">Папка данных</button>
+      </div></div>
+    <p class="muted small">Cookie и тикеты вырезаются до записи. Этот текст можно отправлять разработчику.</p>
+    <pre class="log mono" id="log" tabindex="0"></pre>
+  </section>
+
+  <section class="card wide safety" aria-labelledby="h-safe">
+    <div class="num-row"><span class="step d">!</span><h2 class="d" id="h-safe">О безопасности и <em>правилах</em></h2></div>
+    <ul class="sec">
+      <li>Hivelaunch сделан не Roblox и не связан с ней. Roblox официально не поддерживает несколько клиентов одновременно и может в любой момент это сломать.</li>
+      <li>Используйте только свои аккаунты, на свой риск и по правилам Roblox. Никаких ботов, автофарма и макросов здесь нет.</li>
+      <li>Лаунчер не меняет файлы Roblox, не читает его память и не трогает античит. Cookie шифруются Windows DPAPI и уходят только на домены roblox.com. Телеметрии нет.</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="add-dlg" aria-labelledby="dlg-h">
+  <form method="dialog" id="add-form">
+    <h3 class="d" id="dlg-h">Добавить <em>аккаунт</em></h3>
+    <ol class="how sec">
+      <li>Войдите на roblox.com в браузере нужным аккаунтом.</li>
+      <li>F12 → Application (Приложение) → Cookies → https://www.roblox.com.</li>
+      <li>Скопируйте значение <span class="mono">.ROBLOSECURITY</span> целиком и вставьте ниже.</li>
+    </ol>
+    <p class="warn small">Никому не передавайте это значение: с ним можно войти в аккаунт. Hivelaunch хранит его только зашифрованным на этом ПК. Вход через окно Roblox появится на этапе 4.</p>
+    <input class="input mono" id="cookie-input" type="password" autocomplete="off" spellcheck="false" placeholder="_|WARNING:-DO-NOT-SHARE-THIS…" aria-label="Значение cookie .ROBLOSECURITY">
+    <p class="err small" id="add-err" role="alert"></p>
+    <div class="actions end">
+      <button class="btn ghost" value="cancel" formnovalidate>Отмена</button>
+      <button class="btn primary" id="add-submit" value="ok">Проверить и добавить</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<script src="pixel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

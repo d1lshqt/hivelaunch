@@ -1,0 +1,26 @@
+[package]
+name = "hivelaunch"
+version = "0.1.0"
+description = "Hivelaunch: multi-instance launcher for your own Roblox accounts"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# rustls instead of native-tls: no OpenSSL on the build machine, same TLS on every PC.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["time"] }
+zeroize = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+panic = "abort"

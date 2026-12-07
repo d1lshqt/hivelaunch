@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Main window: core events only. App commands are listed in src/main.rs; no fs, shell, http or opener plugins are enabled.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
